@@ -16,21 +16,23 @@ class MyApp extends StatelessWidget {
 class MyListWidget extends StatefulWidget {
   @override
   State<StatefulWidget> createState() {
-    return _MyWidgetState();
+    return _MyListWidgetState();
   }
 }
 
-class _MyWidgetState extends State<MyListWidget> {
+class _MyListWidgetState extends State<MyListWidget> {
   List<Widget> widgetList = [
     MyColorItemWidget(Colors.red, key: UniqueKey(),),
     MyColorItemWidget(Colors.blue, key: UniqueKey()),
   ];
+
   onChange() {
-    print(widgetList.removeAt(0).key);
+    print(widgetList.elementAt(0).key);
     setState(() {
       widgetList.insert(1, widgetList.removeAt(0));
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,7 +66,7 @@ class _MyColorItemWidgetState extends State<MyColorItemWidget> {
         color: color,
         width: 150,
         height: 150,
-      )
-    );
-  }
+    )
+  );
+}
 }
